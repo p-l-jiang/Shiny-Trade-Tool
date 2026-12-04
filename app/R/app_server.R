@@ -34,6 +34,27 @@ app_server <- function(con, lk, steel_categories) function(input, output, sessio
     remembered[[lvl]] <- valid
   }, ignoreNULL = FALSE, ignoreInit = TRUE)
 
+  # ---- Select all / clear -------------------------------------------------
+  observeEvent(input$select_all_products, {
+    lvl <- input$level
+    all_codes <- unname(hs_choices(lk, lvl))
+    if (length(all_codes) > MAX_PRODUCTS) {
+      showNotification(
+        paste0(lvl, " has ", format(length(all_codes), big.mark = ","), " products, more than the ",
+               MAX_PRODUCTS, " that can be selected at once. Switch to HS2 to select all chapters, ",
+               "or pick HS6 products individually."),
+        type = "warning", duration = 6)
+      return()
+    }
+    remembered[[lvl]] <- all_codes
+    set_products(lvl, all_codes)
+  })
+
+  observeEvent(input$clear_products, {
+    remembered[[input$level]] <- character(0)
+    set_products(input$level, character(0))
+  })
+
   level <- reactive(input$level)
   selected_codes <- reactive({
     codes <- input$products

@@ -13,6 +13,9 @@ STEEL_CSV    <- file.path(REPO_ROOT, "data", "reference", "steel_categories.csv"
 # Default product when the app first opens
 DEFAULT_PRODUCT <- c(HS2 = "72", HS6 = NA)   # 72 = Iron and steel
 
+# Most products the picker accepts at once
+MAX_PRODUCTS <- 100
+
 # Largest number of individually-coloured partners in a chart; the rest are
 # grouped as "Other".
 MAX_TOP_N <- 8
