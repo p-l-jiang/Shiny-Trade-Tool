@@ -48,3 +48,11 @@
 .selectize-control.multi .selectize-input > div {
   padding: 2px 6px;
 }
+
+/* "Select all · Clear" links under the product picker */
+.product-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: -0.6rem;
+  margin-bottom: 0.75rem;
+}
