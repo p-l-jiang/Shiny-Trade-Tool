@@ -73,7 +73,10 @@ app_server <- function(con, lk, steel_categories) function(input, output, sessio
     )
   }) |> debounce(400)
 
-  opts <- reactive(list(top_n = input$top_n, partner_mode = input$partner_mode))
+  opts <- reactive(list(
+    top_n        = if (input$top_n >= ALL_TOP_N) Inf else input$top_n,   # last stop = "All"
+    partner_mode = input$partner_mode
+  ))
 
   sel <- reactive({
     codes <- selected_codes()

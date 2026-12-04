@@ -50,8 +50,14 @@ app_ui <- function(lk, steel_categories) {
       accordion_panel(
         "Display",
         selectInput("partner_mode", "Show trading partners as", choices = PARTNER_MODES),
-        sliderInput("top_n", "Number of partners to show", min = 1, max = MAX_TOP_N,
+        sliderInput("top_n", "Number of partners to show", min = 1, max = ALL_TOP_N,
                     value = 5, step = 1, ticks = FALSE),
+        # Label the slider's last stop "All" instead of a number
+        tags$script(HTML(sprintf(
+          "$(document).on('shiny:sessioninitialized', function() {
+             var s = $('#top_n').data('ionRangeSlider');
+             if (s) s.update({prettify: function(n) { return n >= %d ? 'All' : n; }});
+           });", ALL_TOP_N))),
         checkboxInput("exclude_internal", "Leave out Canada as a partner (re-imports)", FALSE)
       )
     ),
