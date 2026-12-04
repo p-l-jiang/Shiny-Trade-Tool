@@ -16,9 +16,10 @@ DEFAULT_PRODUCT <- c(HS2 = "72", HS6 = NA)   # 72 = Iron and steel
 # Most products the picker accepts at once
 MAX_PRODUCTS <- 100
 
-# Largest number of individually-coloured partners in a chart; the rest are
-# grouped as "Other".
+# Largest number of partners the slider offers before "All"; the rest are
+# grouped as "Other". The slider's last stop (MAX_TOP_N + 1) means "All".
 MAX_TOP_N <- 8
+ALL_TOP_N <- MAX_TOP_N + 1
 
 # Categorical series colours, assigned in this fixed order (validated for
 # colour-vision deficiency). "Other" is always grey.
